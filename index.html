@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carraa kee Yaali</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Carraa kee Yaali</h1>
+    <p class="sub">Lakkofsa 1 haga 10.Qabadhaa</p>
+
+    <section class="card">
+      <div class="row">
+        <div class="grow">
+          <label for="name">Abbaa carraa</label>
+          <input id="name" type="text" placeholder="maqaa abbaa carraa">
+        </div>
+        <div>
+          <label for="num">lakkofsa(1-10)</label>
+          <input id="num" type="number" min="1" max="10" step="1" placeholder="1-10">
+        </div>
+        <button id="addBtn" type="button">Abbaa carraa galmeesi</button>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+    </section>
+
+    <!-- Number board -->
+    <section class="card">
+      <div class="board" id="board"></div>
+      <div class="row gap">
+        <button id="genBtn" class="pink" type="button" disabled>Carraa buusi</button>
+        <button id="resetBtn" class="alt" type="button">Haqi</button>
+      </div>
+    </section>
+
+    <div class="banner" id="banner"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
