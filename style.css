@@ -54,6 +54,31 @@ h1 {
 }
 
 .sub { margin: 0; text-align: center; color: var(--muted); }
+/* Payment logo and number on one line */
+.pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pay img {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.pay p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  user-select: all;
+}
 
 .card {
   background: var(--card);
