@@ -188,3 +188,8 @@ button.alt { color: var(--text); background: transparent; border: 1px solid var(
   from { transform: scale(.8); opacity: 0; }
   to   { transform: scale(1);  opacity: 1; }
 }
+.winners { margin-top: 24px; overflow-x: auto; }
+.winners table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.winners th,
+.winners td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+.winners th { background: #f2f2f2; color: #222; }

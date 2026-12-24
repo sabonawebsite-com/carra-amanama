@@ -1,5 +1,6 @@
 // ---------- Setup ----------
 const MAX_NUMBER = 10;
+const STORAGE_KEY = "lotteryWinners";
 
 const nameInput = document.getElementById("name");
 const numInput  = document.getElementById("num");
@@ -9,9 +10,63 @@ const banner    = document.getElementById("banner");
 const addBtn    = document.getElementById("addBtn");
 const genBtn    = document.getElementById("genBtn");
 const resetBtn  = document.getElementById("resetBtn");
+const winnerBody = document.getElementById("winnerBody");
+const clearBtn   = document.getElementById("clearBtn");
 
 let players = {};      // number -> name, for example { 3: "Abel", 7: "Sara" }
 let spinning = false;  // true while the winner animation runs
+let winners = loadWinners();  // [{ name, number, date }]
+
+// ---------- Storage ----------
+function loadWinners() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWinners() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(winners));
+  } catch {
+    showMessage("Could not save the winner list in this browser.");
+  }
+}
+
+// ---------- Winner table ----------
+function renderWinners() {
+  winnerBody.innerHTML = "";
+  clearBtn.disabled = winners.length === 0;
+
+  if (winners.length === 0) {
+    const cell = winnerBody.insertRow().insertCell();
+    cell.colSpan = 4;
+    cell.textContent = "No winners yet.";
+    return;
+  }
+
+  winners.forEach((w, i) => {
+    const row = winnerBody.insertRow();
+    [i + 1, w.name, w.number, w.date].forEach((value) => {
+      row.insertCell().textContent = value;    // textContent keeps names safe
+    });
+  });
+}
+
+function addWinner(name, number) {
+  winners.push({ name, number, date: new Date().toLocaleString() });
+  saveWinners();
+  renderWinners();
+}
+
+function clearWinners() {
+  if (spinning || !confirm("Clear the whole winner list?")) return;
+  winners = [];
+  saveWinners();
+  renderWinners();
+}
 
 // ---------- Helpers ----------
 function showMessage(text = "") {
@@ -121,6 +176,7 @@ function generate() {
       banner.textContent = `Winner: ${players[winner]} with number ${winner}`;
       banner.classList.add("show");
       genBtn.disabled = addBtn.disabled = resetBtn.disabled = false;
+      addWinner(players[winner], winner);
       return;
     }
 
@@ -147,6 +203,7 @@ function reset() {
 addBtn.addEventListener("click", addPlayer);
 genBtn.addEventListener("click", generate);
 resetBtn.addEventListener("click", reset);
+clearBtn.addEventListener("click", clearWinners);
 
 [nameInput, numInput].forEach((input) => {
   input.addEventListener("keydown", (e) => {
@@ -155,3 +212,4 @@ resetBtn.addEventListener("click", reset);
 });
 
 update();
+renderWinners();
